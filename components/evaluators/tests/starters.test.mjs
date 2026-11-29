@@ -218,5 +218,5 @@ test("Start over means nothing off a try page", async () => {
   actor.send({ type: "trial.restarted" });
   await flush();
   assert.deepEqual(api.asked, []);
-  assert.deepEqual((await list(actor)).map((e) => e.name), ["Mine", "Eisenhower", "Answers the prompt"], "off a try page the built-in evaluators are listed too");
+  assert.deepEqual((await list(actor)).map((e) => e.name), ["Mine", "Eisenhower", "Answers the prompt", "Thinking traps"], "off a try page the built-in evaluators are listed too");
 });

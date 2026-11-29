@@ -21,7 +21,9 @@ const YOURS_ID = "0000000000000000000000YVAS";
 const EISENHOWER_ID = "0000000000000000000000EMTX";
 // The Answers the prompt evaluator's fixed id (see "Answers the prompt" below).
 const PROMPT_ID = "0000000000000000000000PRMT";
-const builtIn = (id) => id === YOURS_ID || id === EISENHOWER_ID || id === PROMPT_ID;
+// The Thinking traps evaluator's fixed id (see "Thinking traps" below).
+const TRAPS_ID = "01M6F0VJ1HT7PJE6NV8MBA7NJF";
+const builtIn = (id) => id === YOURS_ID || id === EISENHOWER_ID || id === PROMPT_ID || id === TRAPS_ID;
 
 // --- Records --------------------------------------------------------------------------
 
@@ -332,11 +334,63 @@ const answersPrompt = (context) => {
 // Eisenhower.
 const promptShown = (context) => context.flagged === true && !context.hidden.includes("journal-prompts") && !context.tryPage;
 
+// --- Thinking traps ---------------------------------------------------------------------
+
+// Thinking traps is built in: thought-records asks its one pick question which thinking
+// trap a thought falls into, and finds it, the question and the No trap option by these
+// fixed ids. They are the ids the Mac's bundled Thinking traps (mac/checks/evaluators.json)
+// has always had, so a Mac that already holds that row shows one evaluator, not two, and
+// its stored row wins as for Eisenhower. Kept with the Journal.
+export const TRAPS = TRAPS_ID;
+export const TRAP_QUESTION = "01M6F0VJ1JRXDB4YJK2Z78V2AW";
+export const NO_TRAP = "01M6F0VJ1GF21DNPXG5MWNFB9H";
+const trap = (id, name, description, icon = "brain") => ({ id, name, description, icon });
+const TRAPS_DEFAULT = {
+  id: TRAPS,
+  book: JOURNAL,
+  name: "Thinking traps",
+  description: "Names which of the ten thinking traps from David Burns's Feeling Good a thought falls into, if any. Write #thinking-traps above a list of thoughts.",
+  on: true,
+  questions: [
+    {
+      id: TRAP_QUESTION,
+      kind: "pick",
+      text: "Which thinking trap, if any, does this thought fall into?",
+      options: [
+        trap("01M6F0VJ1AQZ0J2TX9PAN7YR85", "All-or-nothing thinking", "Sees things in only two categories, such as perfect or worthless and success or failure, so anything short of perfect counts as a total failure."),
+        trap("01M6F0VJ1KAJ3JXB53BGDFFD7Q", "Overgeneralization", "Treats one bad event as proof of an endless pattern of defeat, as if what went wrong once will keep going wrong, often with words such as always or never."),
+        trap("01M6F0VJ1MEXCFCAWHPN3109YV", "Mental filter", "Fixes on one negative detail and dwells on it until the whole situation seems negative, even though most of it went well."),
+        trap("01M6F0VJ1NJ7DPDMVV4ZXHF79S", "Disqualifying the positive", "Turns good experiences, successes or praise into nothing by insisting they do not count, were only luck or were said only to be kind, so a negative belief about oneself stays in place."),
+        trap("01M6F0VJ1BAWPA1K3D771AQ3EJ", "Jumping to conclusions", "Reaches a negative conclusion that the facts do not support: mind reading, deciding without asking what others think or feel, or fortune telling, predicting that things will turn out badly as if it were already certain."),
+        trap("01M6F0VJ1DEGR3K8GJ98ZQNJKN", "Magnification or minimization", "Blows a mistake, a flaw or a problem up far beyond its real size, as in catastrophizing, or shrinks one's own good qualities and efforts until they seem tiny, often while doing the opposite for other people."),
+        trap("01M6F0VJ1PN5RFQ7G09RW0CNFM", "Emotional reasoning", "Takes a feeling as evidence of how things are, reasoning that because one feels something it must be true, as in I feel guilty, so I must have done something wrong."),
+        trap("01M6F0VJ1EWNHNVDVYWWF3D5QR", "Should statements", "Holds oneself or others to fixed rules about how things should, must or ought to be, which brings guilt and frustration when aimed at oneself and anger when aimed at others."),
+        trap("01M6F0VJ1F46R9Z1PBTNCK806B", "Labeling", "Sums up a whole person, oneself or someone else, with one harsh name, such as loser or idiot, because of one thing they did, instead of describing what was done."),
+        trap("01M6F0VJ1Q7WHVS4YXT20RB1CT", "Personalization and blame", "Holds oneself responsible for an event that was not fully in one's control, or puts all the blame on other people or circumstances and overlooks one's own part."),
+        trap(NO_TRAP, "No trap", "A balanced thought, a plain fact, a feeling named without a conclusion drawn from it, or a plan, that falls into none of these traps.", "check"),
+      ],
+    },
+  ],
+};
+
+const thinkingTraps = (context) => {
+  const r = context.evaluators.get(TRAPS);
+  return visible(r) ? r : record(TRAPS_DEFAULT);
+};
+
+// Listed while `flags` reports Thought Record shown, by the same rule as Eisenhower. A row
+// already stored is listed whatever the feature, as the user's own evaluators are: every
+// Mac was given this evaluator from its bundle before it was built in, and its hashtag
+// checks (#thinking-traps) must not go away while Thought Record is held back.
+const trapsShown = (context) => context.flagged === true && !context.hidden.includes("thought-records") && !context.tryPage;
+const trapsListed = (context) => trapsShown(context) || (visible(context.evaluators.get(TRAPS)) && !context.tryPage);
+
 // The built-in evaluators a list holds, beside the user's own.
 const builtIns = (context, values, book) => [
   ...(values ? [yours(context)] : []),
   ...(eisenhowerShown(context) && (book === undefined || book === JOURNAL) ? [eisenhower(context)] : []),
   ...(promptShown(context) && (book === undefined || book === JOURNAL) ? [answersPrompt(context)] : []),
+  ...(trapsListed(context) && (book === undefined || book === JOURNAL) ? [thinkingTraps(context)] : []),
 ];
 
 // Your values is news only where the values fact is known to be, and while it is shown;
@@ -345,6 +399,7 @@ function say(context, enqueue, r) {
   if (r.id === YOURS && (context.values === null || yoursHidden(context))) return;
   if (r.id === EISENHOWER && !eisenhowerShown(context)) return;
   if (r.id === PROMPT && !promptShown(context)) return;
+  if (r.id === TRAPS && !trapsListed(context)) return;
   const evaluator = announce(context, r);
   enqueue.emit({ type: "evaluator.changed", evaluator });
 }
@@ -511,7 +566,11 @@ function replyEvaluate(context, payload, reply) {
             ? promptShown(context)
               ? answersPrompt(context)
               : null
-            : live(context, id);
+            : id === TRAPS
+              ? trapsListed(context)
+                ? thinkingTraps(context)
+                : null
+              : live(context, id);
     if (!r || r.removing) return reply({ error: "not-found" });
     const evaluator = usable(context, r, values);
     if (!evaluator) return reply({ error: "no-questions" });
@@ -594,6 +653,7 @@ const live = (context, id) => {
   if (id === YOURS) return yours(context);
   if (id === EISENHOWER) return eisenhower(context);
   if (id === PROMPT) return answersPrompt(context);
+  if (id === TRAPS) return thinkingTraps(context);
   const r = context.evaluators.get(id);
   return visible(r) ? r : null;
 };
@@ -616,7 +676,9 @@ function applySave(context, event, enqueue) {
 function saveOnce(context, event, enqueue) {
   // Your values' name and questions come from the values; a save changes nothing of it.
   if (event.id === YOURS) return;
-  if (!isId(event.id) || context.evaluators.get(event.id)?.deleted) return;
+  // A built-in one is never deleted, but a Mac may hold a tombstone of Thinking traps from
+  // before it was built in; a change brings it back with a restore write (commit).
+  if (!isId(event.id) || (!builtIn(event.id) && context.evaluators.get(event.id)?.deleted)) return;
   const was = live(context, event.id);
   if (!was) {
     if (!isId(event.book)) return;
@@ -644,8 +706,8 @@ function saveOnce(context, event, enqueue) {
 // admin's sheet shows the ticks; the server keeps starterFor only from the admin (5).
 // Each tick is a step (12, Undo).
 function applyTick(context, { evaluator, page, on }, enqueue) {
-  // Your values is built from each user's own values, and Eisenhower is in every account,
-  // so neither is ever a starter.
+  // Your values is built from each user's own values, and the other built-in ones are in
+  // every account, so none is ever a starter.
   if (builtIn(evaluator)) return;
   const was = live(context, evaluator);
   if (!was) return;
@@ -1239,8 +1301,22 @@ export const machine = setup({
       "\"nothing today\" or \"not sure\" included, and whose no is an answer about something " +
       "else, with no answer expected. It is stored, reworded and kept from deletion and from " +
       "being a starter as Eisenhower is, and listed only while Journal prompts is shown " +
-      "(`flags`), not before `flags` answers and not on a try page. Until moved, the built-in " +
-      "ones go at the end of the list: Eisenhower, Answers the prompt, then Your values. The admin ticks evaluators as starters for a try " +
+      "(`flags`), not before `flags` answers and not on a try page. It also has Thinking traps " +
+      "built in, kept with the Journal under the fixed ids the Mac's bundled Thinking traps has " +
+      "always had, by which thought-records asks which thinking trap a thought falls into: one " +
+      "pick-one question, \"Which thinking trap, if any, does this thought fall into?\", with the " +
+      "options the ten cognitive distortions of David Burns's Feeling Good, All-or-nothing " +
+      "thinking, Overgeneralization, Mental filter, Disqualifying the positive, Jumping to " +
+      "conclusions, Magnification or minimization, Emotional reasoning, Should statements, " +
+      "Labeling and Personalization and blame, each with what it means and the brain icon, and No trap, with the check icon, " +
+      "and no answer expected. It is stored, reworded and kept from deletion and from being a " +
+      "starter as Eisenhower is, and listed only while Thought Record is shown (`flags`), not " +
+      "before `flags` answers and not on a try page, except that once it is stored it is listed " +
+      "whatever the feature, as the user's own are: so a Mac that holds the bundled row, with its " +
+      "own spelling and switch, shows that row, once, and keeps its #thinking-traps checks while " +
+      "Thought Record is held back. A change to it on a Mac that deleted the bundled row brings " +
+      "it back with a restore write. Until moved, the built-in ones go at the end of the list: " +
+      "Eisenhower, Answers the prompt, Your values, then Thinking traps. The admin ticks evaluators as starters for a try " +
       "page (`starterFor`, by the page's name); the server keeps a copy of the ticked ones for " +
       "visitors. On a try page, a visitor whose browser holds no evaluators yet gets a copy of " +
       "each of that page's starters before anything is listed, with new ids, switched on and " +
@@ -1332,6 +1408,7 @@ export const machine = setup({
         const was = yoursHidden(context);
         const wasShown = eisenhowerShown(context);
         const promptWas = promptShown(context);
+        const trapsWas = trapsListed(context);
         context.hidden = hiddenOf(event);
         context.flagged = true;
         enqueue.assign({ hidden: context.hidden, flagged: true });
@@ -1341,6 +1418,9 @@ export const machine = setup({
         const promptNow = promptShown(context);
         if (promptNow && !promptWas) say(context, enqueue, answersPrompt(context));
         if (promptWas && !promptNow) enqueue.emit({ type: "evaluator.deleted", id: PROMPT, book: JOURNAL });
+        const trapsNow = trapsListed(context);
+        if (trapsNow && !trapsWas) say(context, enqueue, thinkingTraps(context));
+        if (trapsWas && !trapsNow) enqueue.emit({ type: "evaluator.deleted", id: TRAPS, book: JOURNAL });
         const now = yoursHidden(context);
         if (was === now || typeof context.ask !== "function") return;
         if (now) enqueue.emit({ type: "evaluator.deleted", id: YOURS, book: JOURNAL });

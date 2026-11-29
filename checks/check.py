@@ -1358,6 +1358,27 @@ def check_shows_on(manifests: dict, pages: dict) -> None:
 
 # --- Page composition check (architecture.md 8) ----------------------------------
 
+_TAG_OPEN = re.compile(r"<([a-z][\w]*-[\w-]*)[\s>/]")
+
+
+def _drawn_tags(name: str, views: set) -> set:
+    """The other views whose tag a view draws in its own shadow root (8): their tag
+    names opened in its view.js, outside comments."""
+    return set(_TAG_OPEN.findall(_code(f"components/{name}/view.js"))) & views - {name}
+
+
+def unused_views(loaded: set, tags: set, draws: dict) -> list:
+    """The loaded views a page does not use: neither on the page, nor drawn by a view
+    that is on it or is itself drawn there (8)."""
+    used = set(tags)
+    todo = list(tags)
+    while todo:
+        for drawn in draws.get(todo.pop(), set()) - used:
+            used.add(drawn)
+            todo.append(drawn)
+    return sorted(loaded - used)
+
+
 def check_page_components(manifests: dict) -> None:
     kinds = {Path(p).parent.name: m["meta"].get("kind") for p, m in manifests.items()}
     # A component is built when its directory holds a browser entry (7.3).
@@ -1367,6 +1388,8 @@ def check_page_components(manifests: dict) -> None:
         }
         for p in manifests
     }
+    views = {name for name, kind in kinds.items() if kind == "view" and "view.js" in entries[name]}
+    draws = {name: _drawn_tags(name, views) for name in views}
     for path in sorted(glob.glob("pages/**/*.html", root_dir=ROOT, recursive=True)):
         html = (ROOT / path).read_text()
         view_scripts = set(re.findall(r'src="/static/components/([\w-]+)/view\.js"', html))
@@ -1377,8 +1400,9 @@ def check_page_components(manifests: dict) -> None:
                 fail(path, "page check (8)", f"<{tag}> is not a built view")
             if tag not in view_scripts:
                 fail(path, "page check (8)", f"<{tag}> is used but its view.js is not loaded")
-        for comp in sorted(view_scripts - tags):
-            fail(path, "page check (8)", f"{comp}/view.js is loaded but <{comp}> is not on the page")
+        for comp in unused_views(view_scripts, tags, draws):
+            fail(path, "page check (8)", f"{comp}/view.js is loaded but <{comp}> is not on the page "
+                 "nor drawn by a view on it")
         for comp in sorted(fact_scripts):
             if kinds.get(comp) != "fact":
                 fail(path, "page check (8)", f"{comp}/fact.js is loaded but {comp} is not a fact component")

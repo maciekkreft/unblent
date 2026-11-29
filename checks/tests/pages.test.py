@@ -157,5 +157,22 @@ class ShowsOn(unittest.TestCase):
             self.assertEqual(check.shows_on_problems(checker.shows_on, consumes), [], path)
 
 
+class DrawnViews(unittest.TestCase):
+    """A loaded view is used when a view on the page draws its tag (8)."""
+
+    def test_loaded_but_unused_fails(self):
+        self.assertEqual(check.unused_views({"a-view", "b-view"}, {"a-view"}, {}), ["b-view"])
+
+    def test_drawn_by_a_view_on_the_page_is_used(self):
+        self.assertEqual(check.unused_views({"a-view", "b-view"}, {"a-view"}, {"a-view": {"b-view"}}), [])
+
+    def test_drawn_by_a_drawn_view_is_used(self):
+        draws = {"a-view": {"b-view"}, "b-view": {"c-view"}}
+        self.assertEqual(check.unused_views({"a-view", "b-view", "c-view"}, {"a-view"}, draws), [])
+
+    def test_drawn_by_a_view_not_on_the_page_is_unused(self):
+        self.assertEqual(check.unused_views({"b-view"}, {"x-view"}, {"a-view": {"b-view"}}), ["b-view"])
+
+
 if __name__ == "__main__":
     unittest.main()

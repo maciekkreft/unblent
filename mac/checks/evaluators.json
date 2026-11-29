@@ -182,7 +182,7 @@
       "id": "01M6F0VJ1HT7PJE6NV8MBA7NJF",
       "book": "00000000000000000000000JRN",
       "name": "Thinking traps",
-      "description": "Names the thinking trap a thought falls into, if any. Write #thinking-traps above a list of thoughts.",
+      "description": "Names which of the ten thinking traps from David Burns's Feeling Good a thought falls into, if any. Write #thinking-traps above a list of thoughts.",
       "on": false,
       "questions": [
         {
@@ -195,44 +195,68 @@
           "options": [
             {
               "id": "01M6F0VJ1AQZ0J2TX9PAN7YR85",
-              "name": "All-or-nothing",
-              "description": "Sees things in only two categories, with no middle ground, often with words such as always, never or ruined.",
+              "name": "All-or-nothing thinking",
+              "description": "Sees things in only two categories, such as perfect or worthless and success or failure, so anything short of perfect counts as a total failure.",
+              "icon": "brain"
+            },
+            {
+              "id": "01M6F0VJ1KAJ3JXB53BGDFFD7Q",
+              "name": "Overgeneralization",
+              "description": "Treats one bad event as proof of an endless pattern of defeat, as if what went wrong once will keep going wrong, often with words such as always or never.",
+              "icon": "brain"
+            },
+            {
+              "id": "01M6F0VJ1MEXCFCAWHPN3109YV",
+              "name": "Mental filter",
+              "description": "Fixes on one negative detail and dwells on it until the whole situation seems negative, even though most of it went well.",
+              "icon": "brain"
+            },
+            {
+              "id": "01M6F0VJ1NJ7DPDMVV4ZXHF79S",
+              "name": "Disqualifying the positive",
+              "description": "Turns good experiences, successes or praise into nothing by insisting they do not count, were only luck or were said only to be kind, so a negative belief about oneself stays in place.",
               "icon": "brain"
             },
             {
               "id": "01M6F0VJ1BAWPA1K3D771AQ3EJ",
-              "name": "Mind reading",
-              "description": "Assumes to know what other people think or feel without their saying so.",
-              "icon": "brain"
-            },
-            {
-              "id": "01M6F0VJ1CRTJJYFPV07BR82TN",
-              "name": "Fortune telling",
-              "description": "Predicts that things will turn out badly, as if the future were already known.",
+              "name": "Jumping to conclusions",
+              "description": "Reaches a negative conclusion that the facts do not support: mind reading, deciding without asking what others think or feel, or fortune telling, predicting that things will turn out badly as if it were already certain.",
               "icon": "brain"
             },
             {
               "id": "01M6F0VJ1DEGR3K8GJ98ZQNJKN",
-              "name": "Catastrophising",
-              "description": "Treats a setback as a disaster, or expects the worst possible outcome.",
+              "name": "Magnification or minimization",
+              "description": "Blows a mistake, a flaw or a problem up far beyond its real size, as in catastrophizing, or shrinks one's own good qualities and efforts until they seem tiny, often while doing the opposite for other people.",
+              "icon": "brain"
+            },
+            {
+              "id": "01M6F0VJ1PN5RFQ7G09RW0CNFM",
+              "name": "Emotional reasoning",
+              "description": "Takes a feeling as evidence of how things are, reasoning that because one feels something it must be true, as in I feel guilty, so I must have done something wrong.",
               "icon": "brain"
             },
             {
               "id": "01M6F0VJ1EWNHNVDVYWWF3D5QR",
               "name": "Should statements",
-              "description": "Holds oneself or others to fixed rules of how things should or must be.",
+              "description": "Holds oneself or others to fixed rules about how things should, must or ought to be, which brings guilt and frustration when aimed at oneself and anger when aimed at others.",
               "icon": "brain"
             },
             {
               "id": "01M6F0VJ1F46R9Z1PBTNCK806B",
-              "name": "Labelling",
-              "description": "Sums up oneself or another person in one harsh word, such as a failure or an idiot.",
+              "name": "Labeling",
+              "description": "Sums up a whole person, oneself or someone else, with one harsh name, such as loser or idiot, because of one thing they did, instead of describing what was done.",
+              "icon": "brain"
+            },
+            {
+              "id": "01M6F0VJ1Q7WHVS4YXT20RB1CT",
+              "name": "Personalization and blame",
+              "description": "Holds oneself responsible for an event that was not fully in one's control, or puts all the blame on other people or circumstances and overlooks one's own part.",
               "icon": "brain"
             },
             {
               "id": "01M6F0VJ1GF21DNPXG5MWNFB9H",
               "name": "No trap",
-              "description": "A balanced thought, a plain fact or a plan, that falls into none of these traps.",
+              "description": "A balanced thought, a plain fact, a feeling named without a conclusion drawn from it, or a plan, that falls into none of these traps.",
               "icon": "check"
             }
           ]

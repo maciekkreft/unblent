@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The user wrote in a thought record, picked its feeling, rated it or chose its thinking trap: the record's parts as they now stand. A new id starts a new thought record on the given day; for one already kept the day is ignored.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "day": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "situation": {
+      "type": "string",
+      "description": "The situation: what happened, where and with whom."
+    },
+    "thought": {
+      "type": "string",
+      "description": "The automatic thought: what went through the user's mind."
+    },
+    "emotion": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The feeling the thought brought, as picked in the emotion picker; null until one is picked.",
+      "properties": {
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The feeling's word, as shown, such as Anxious."
+        },
+        "energy": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Where the word sits on the energy axis, from -1 (low) to 1 (high); null for a word of the user's own."
+        },
+        "pleasantness": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1,
+          "description": "Where the word sits on the pleasantness axis, from -1 (unpleasant) to 1 (pleasant); null for a word of the user's own."
+        },
+        "mapped": {
+          "type": "boolean",
+          "description": "True when the word is one of the picker's own words, with a place on its grid; false for a word of the user's own."
+        }
+      },
+      "required": [
+        "word",
+        "energy",
+        "pleasantness",
+        "mapped"
+      ],
+      "additionalProperties": false
+    },
+    "before": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 5,
+      "description": "How strong the feeling was, from 0 to 100 in steps of 5; null until rated."
+    },
+    "trap": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "The thinking trap the user chose: the id of an option of the Thinking traps evaluator's question, No trap among them; null until one is chosen."
+    },
+    "balanced": {
+      "type": "string",
+      "description": "The balanced thought the user wrote in answer to the automatic one."
+    },
+    "after": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 5,
+      "description": "How strong the same feeling is after the balanced thought, from 0 to 100 in steps of 5; null until rated again."
+    },
+    "finished": {
+      "type": "array",
+      "description": "The boxes the user has just finished and moved on from, so the app can suggest a thinking trap once the automatic thought is written: a box that lost focus, or every box of a sheet that folded. Absent or empty when the save is only typing.",
+      "items": {
+        "enum": [
+          "situation",
+          "thought",
+          "balanced"
+        ]
+      }
+    }
+  },
+  "required": [
+    "id",
+    "day",
+    "situation",
+    "thought",
+    "emotion",
+    "before",
+    "trap",
+    "balanced",
+    "after"
+  ],
+  "additionalProperties": false
+}

@@ -38,6 +38,7 @@ test("the fixed list says each sheet's name, category and description", () => {
   assert.deepEqual(SHEETS.map((s) => [s.name, s.category, s.target, s.feature]), [
     ["Your values", "ACT", "values-sheet", "choice-points"],
     ["Choice point", "ACT", "choice-point-cards", "choice-points"],
+    ["Thought record", "CBT", "thought-record-cards", "thought-records"],
     ["Wheel of Life", "Coaching", "wheel-sheet", "wheel-of-life"],
     ["Eisenhower Matrix", "Planning", "matrix-sheet", "eisenhower-matrix"],
     ["Journal prompts", "Writing", "prompt-sheet", "journal-prompts"],
@@ -46,11 +47,13 @@ test("the fixed list says each sheet's name, category and description", () => {
 });
 
 test("a sheet whose feature is hidden is not listed, and with nothing to list there is no row", async () => {
-  const { ctx, ids, actor } = await start({ hidden: ["wheel-of-life", "eisenhower-matrix", "journal-prompts"] });
+  const { ctx, ids, actor } = await start({ hidden: ["thought-records", "wheel-of-life", "eisenhower-matrix", "journal-prompts"] });
   assert.deepEqual(ids(), ["values", "choice-point"]);
   actor.send({ type: "flags.changed", off: [], hidden: ["choice-points"] });
-  assert.deepEqual(ids(), ["wheel", "matrix", "prompts"]);
-  actor.send({ type: "flags.changed", off: [], hidden: ["choice-points", "wheel-of-life", "eisenhower-matrix", "journal-prompts"] });
+  assert.deepEqual(ids(), ["thought-record", "wheel", "matrix", "prompts"]);
+  actor.send({ type: "flags.changed", off: [], hidden: ["choice-points", "thought-records"] });
+  assert.deepEqual(ids(), ["wheel", "matrix", "prompts"], "Thought record has a feature of its own");
+  actor.send({ type: "flags.changed", off: [], hidden: ["choice-points", "thought-records", "wheel-of-life", "eisenhower-matrix", "journal-prompts"] });
   assert.deepEqual(ids(), []);
   actor.send({ type: "_toggle" });
   assert.equal(ctx().open, false, "no row to press");
@@ -58,7 +61,7 @@ test("a sheet whose feature is hidden is not listed, and with nothing to list th
 
 test("a page without flags hides nothing, as journal-entry reads it", async () => {
   const { ids } = await start({ noFlags: true });
-  assert.deepEqual(ids(), ["values", "choice-point", "wheel", "matrix", "prompts"]);
+  assert.deepEqual(ids(), ["values", "choice-point", "thought-record", "wheel", "matrix", "prompts"]);
 });
 
 test("nothing is listed until flags has said, and a sheet held once only when its fact has said", async () => {
@@ -75,21 +78,21 @@ test("nothing is listed until flags has said, and a sheet held once only when it
   assert.deepEqual(listed(actor.getSnapshot().context), []);
   release({ off: [], hidden: [] });
   await flush();
-  assert.deepEqual(listed(actor.getSnapshot().context).map((s) => s.id), ["choice-point", "prompts"], "Choice point and Journal prompts need no fact to be offered");
+  assert.deepEqual(listed(actor.getSnapshot().context).map((s) => s.id), ["choice-point", "thought-record", "prompts"], "Choice point, Thought record and Journal prompts need no fact to be offered");
 });
 
-test("Your values, Wheel of Life and Eisenhower Matrix leave the list while on the shown day, and Choice point and Journal prompts stay", async () => {
+test("Your values, Wheel of Life and Eisenhower Matrix leave the list while on the shown day, and Choice point, Thought record and Journal prompts stay", async () => {
   const { actor, ids } = await start();
-  assert.deepEqual(ids(), ["values", "choice-point", "wheel", "matrix", "prompts"]);
+  assert.deepEqual(ids(), ["values", "choice-point", "thought-record", "wheel", "matrix", "prompts"]);
   actor.send({ type: "values.changed", day: TODAY, values: [], placed: true });
-  assert.deepEqual(ids(), ["choice-point", "wheel", "matrix", "prompts"]);
+  assert.deepEqual(ids(), ["choice-point", "thought-record", "wheel", "matrix", "prompts"]);
   actor.send({ type: "wheel.changed", wheel: { id: W, day: TODAY, actual: [], wanted: [], version: 1 } });
   actor.send({ type: "matrix.changed", matrix: { id: W, day: TODAY, tasks: [], version: 1 } });
-  assert.deepEqual(ids(), ["choice-point", "prompts"]);
+  assert.deepEqual(ids(), ["choice-point", "thought-record", "prompts"]);
   actor.send({ type: "wheel.deleted", id: W, day: TODAY });
   actor.send({ type: "matrix.deleted", id: W, day: TODAY });
   actor.send({ type: "values.changed", day: TODAY, values: [], placed: false });
-  assert.deepEqual(ids(), ["values", "choice-point", "wheel", "matrix", "prompts"], "taking them off puts them back");
+  assert.deepEqual(ids(), ["values", "choice-point", "thought-record", "wheel", "matrix", "prompts"], "taking them off puts them back");
   actor.send({ type: "values.changed", day: EARLIER, values: [], placed: true });
   assert.ok(ids().includes("values"), "another day's placement is not this day's");
 });
@@ -98,7 +101,7 @@ test("a wheel on another day leaves the Wheel of Life listed; what is on the day
   const other = await start({ wheels: [{ id: W, day: EARLIER }] });
   assert.ok(other.ids().includes("wheel"));
   const same = await start({ wheels: [{ id: W, day: TODAY }], matrices: [{ id: W, day: TODAY }], placed: { [TODAY]: true } });
-  assert.deepEqual(same.ids(), ["choice-point", "prompts"]);
+  assert.deepEqual(same.ids(), ["choice-point", "thought-record", "prompts"]);
 });
 
 test("an earlier day has no row, and moving to it asks that day's placement and closes the list", async () => {
@@ -157,7 +160,7 @@ test("the row opens and closes the list, and a pick sends add to that sheet and 
   assert.equal(listOpen(ctx()), true);
   actor.send({ type: "_toggle" });
   assert.equal(listOpen(ctx()), false);
-  for (const [id, target] of [["values", "values-sheet"], ["choice-point", "choice-point-cards"], ["wheel", "wheel-sheet"], ["matrix", "matrix-sheet"], ["prompts", "prompt-sheet"]]) {
+  for (const [id, target] of [["values", "values-sheet"], ["choice-point", "choice-point-cards"], ["thought-record", "thought-record-cards"], ["wheel", "wheel-sheet"], ["matrix", "matrix-sheet"], ["prompts", "prompt-sheet"]]) {
     actor.send({ type: "_toggle" });
     actor.send({ type: "_pick", id });
     assert.deepEqual(sent.at(-1), [target, "add", {}]);
@@ -175,10 +178,10 @@ test("a pick that is no longer listed sends nothing", async () => {
 test("the cursor stays inside a list that got shorter, and a new opening starts at the top", async () => {
   const { actor, ctx } = await start();
   actor.send({ type: "_toggle" });
-  actor.send({ type: "_cursor", to: 4 });
-  assert.equal(cursorOf(ctx()), 4);
+  actor.send({ type: "_cursor", to: 5 });
+  assert.equal(cursorOf(ctx()), 5);
   actor.send({ type: "values.changed", day: TODAY, values: [], placed: true });
-  assert.equal(cursorOf(ctx()), 3);
+  assert.equal(cursorOf(ctx()), 4);
   actor.send({ type: "_close" });
   actor.send({ type: "_toggle" });
   assert.equal(cursorOf(ctx()), 0);

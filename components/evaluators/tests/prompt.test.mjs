@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createActor } from "xstate";
 import { Validator } from "@cfworker/json-schema";
-import { machine, EISENHOWER, PROMPT, ANSWERS } from "../machine.js";
+import { machine, EISENHOWER, PROMPT, ANSWERS, TRAPS } from "../machine.js";
 
 // The built-in Answers the prompt evaluator, decided in the actor (3.2): driven with a fake store
 // and a fake ask for session and flags.
@@ -69,7 +69,7 @@ test("Answers the prompt is built in with its fixed ids and wording, after Eisen
   });
   await flush();
   const all = await list(actor, { book: JOURNAL });
-  assert.deepEqual(all.map((e) => e.id), [ID, EISENHOWER, PROMPT]);
+  assert.deepEqual(all.map((e) => e.id), [ID, EISENHOWER, PROMPT, TRAPS]);
   const e = all[2];
   assert.equal(e.name, "Answers the prompt");
   assert.equal(e.on, true);

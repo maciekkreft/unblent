@@ -43,6 +43,11 @@ export const FEATURES = [
     name: "Journal prompts",
     says: "A sheet on a journal day that asks your own questions, from sets you write in the Prompts tab or start from ten sets based on well-known books.",
   },
+  {
+    id: "thought-records",
+    name: "Thought Record",
+    says: "A sheet on a journal day that walks one upsetting thought through what happened, the feeling, its thinking trap and a balanced thought, and rates the feeling again.",
+  },
 ];
 
 const key = (column, id) => `${column}:${id}`;
@@ -101,7 +106,7 @@ export const machine = setup({
   meta: {
     description:
       "The Features tab of the gear's sheet, shown to everyone. One row per feature that " +
-      "`flags` can hide, named as people know it (Values and Choice Points, Usage, Slip-Box, Reading aloud, Book experts, Wheel of Life, Eisenhower Matrix, and Journal prompts), with " +
+      "`flags` can hide, named as people know it (Values and Choice Points, Usage, Slip-Box, Reading aloud, Book experts, Wheel of Life, Eisenhower Matrix, Journal prompts, and Thought Record), with " +
       "what it holds under the name, and two switches. Release gives the feature to " +
       "everyone; it is shown only to the admin on the website, not while viewing as someone, " +
       "and only then is a feature that is not released shown as a row. Show hides or shows " +

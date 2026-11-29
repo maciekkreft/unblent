@@ -1,0 +1,302 @@
+[
+  {
+    "thought": "I had one slice of cake, so my whole diet is ruined and I might as well give up.",
+    "expected": "01M6F0VJ1AQZ0J2TX9PAN7YR85",
+    "name": "All-or-nothing thinking"
+  },
+  {
+    "thought": "I got a B on the exam instead of an A, so I basically failed.",
+    "expected": "01M6F0VJ1AQZ0J2TX9PAN7YR85",
+    "name": "All-or-nothing thinking"
+  },
+  {
+    "thought": "I'm either a success at this job or I'm nothing.",
+    "expected": "01M6F0VJ1AQZ0J2TX9PAN7YR85",
+    "name": "All-or-nothing thinking"
+  },
+  {
+    "thought": "We had an argument tonight, so our marriage is a complete failure.",
+    "expected": "01M6F0VJ1AQZ0J2TX9PAN7YR85",
+    "name": "All-or-nothing thinking"
+  },
+  {
+    "thought": "I only did half my workout, so it doesn't count as exercise at all.",
+    "expected": "01M6F0VJ1AQZ0J2TX9PAN7YR85",
+    "name": "All-or-nothing thinking"
+  },
+  {
+    "thought": "My date didn't call back. I'm always going to be rejected.",
+    "expected": "01M6F0VJ1KAJ3JXB53BGDFFD7Q",
+    "name": "Overgeneralization"
+  },
+  {
+    "thought": "My last two relationships ended badly, so that's just how relationships go for me.",
+    "expected": "01M6F0VJ1KAJ3JXB53BGDFFD7Q",
+    "name": "Overgeneralization"
+  },
+  {
+    "thought": "My son forgot my birthday; nobody in this family ever thinks of me.",
+    "expected": "01M6F0VJ1KAJ3JXB53BGDFFD7Q",
+    "name": "Overgeneralization"
+  },
+  {
+    "thought": "I lost money on one investment; investing just isn't for people like me.",
+    "expected": "01M6F0VJ1KAJ3JXB53BGDFFD7Q",
+    "name": "Overgeneralization"
+  },
+  {
+    "thought": "I caught a cold again. My body always lets me down.",
+    "expected": "01M6F0VJ1KAJ3JXB53BGDFFD7Q",
+    "name": "Overgeneralization"
+  },
+  {
+    "thought": "My review listed nine strengths and one thing to improve, and all I can think about is that one thing.",
+    "expected": "01M6F0VJ1MEXCFCAWHPN3109YV",
+    "name": "Mental filter"
+  },
+  {
+    "thought": "The wedding was lovely, but the cake was dry, and that's all I can see when I think back on the day.",
+    "expected": "01M6F0VJ1MEXCFCAWHPN3109YV",
+    "name": "Mental filter"
+  },
+  {
+    "thought": "The doctor said almost all my results were fine except my cholesterol, and the cholesterol is the only part I keep going over.",
+    "expected": "01M6F0VJ1MEXCFCAWHPN3109YV",
+    "name": "Mental filter"
+  },
+  {
+    "thought": "Out of everyone at the party, one person ignored me, and that's all I remember from the night.",
+    "expected": "01M6F0VJ1MEXCFCAWHPN3109YV",
+    "name": "Mental filter"
+  },
+  {
+    "thought": "We had a great vacation, but the hotel overcharged us, and now the whole trip feels spoiled.",
+    "expected": "01M6F0VJ1MEXCFCAWHPN3109YV",
+    "name": "Mental filter"
+  },
+  {
+    "thought": "My boss praised my presentation, but she was just being nice, so it doesn't count.",
+    "expected": "01M6F0VJ1NJ7DPDMVV4ZXHF79S",
+    "name": "Disqualifying the positive"
+  },
+  {
+    "thought": "I paid off my credit card, but that was just luck; anyone could have done it.",
+    "expected": "01M6F0VJ1NJ7DPDMVV4ZXHF79S",
+    "name": "Disqualifying the positive"
+  },
+  {
+    "thought": "My friends say they enjoy my company, but they only say that because they feel sorry for me.",
+    "expected": "01M6F0VJ1NJ7DPDMVV4ZXHF79S",
+    "name": "Disqualifying the positive"
+  },
+  {
+    "thought": "My blood pressure was better at the checkup, but that's only because I happened to be calm that day; it doesn't mean I'm any healthier.",
+    "expected": "01M6F0VJ1NJ7DPDMVV4ZXHF79S",
+    "name": "Disqualifying the positive"
+  },
+  {
+    "thought": "My kids told me I'm a great dad, but kids have to say that, so it means nothing.",
+    "expected": "01M6F0VJ1NJ7DPDMVV4ZXHF79S",
+    "name": "Disqualifying the positive"
+  },
+  {
+    "thought": "My friend hasn't texted back in an hour; she must be angry with me.",
+    "expected": "01M6F0VJ1BAWPA1K3D771AQ3EJ",
+    "name": "Jumping to conclusions"
+  },
+  {
+    "thought": "My boss wants to see me tomorrow morning. I'm sure I'm going to be fired.",
+    "expected": "01M6F0VJ1BAWPA1K3D771AQ3EJ",
+    "name": "Jumping to conclusions"
+  },
+  {
+    "thought": "That man across the room keeps looking at me; he thinks I look ridiculous.",
+    "expected": "01M6F0VJ1BAWPA1K3D771AQ3EJ",
+    "name": "Jumping to conclusions"
+  },
+  {
+    "thought": "The doctor wants to run more tests, so it's definitely going to be bad news.",
+    "expected": "01M6F0VJ1BAWPA1K3D771AQ3EJ",
+    "name": "Jumping to conclusions"
+  },
+  {
+    "thought": "She said \"fine\" in that tone. She's planning to leave me.",
+    "expected": "01M6F0VJ1BAWPA1K3D771AQ3EJ",
+    "name": "Jumping to conclusions"
+  },
+  {
+    "thought": "I forgot to answer one client's email. This is a disaster for my career.",
+    "expected": "01M6F0VJ1DEGR3K8GJ98ZQNJKN",
+    "name": "Magnification or minimization"
+  },
+  {
+    "thought": "I burned the dinner when my parents came over; it's the most humiliating thing imaginable.",
+    "expected": "01M6F0VJ1DEGR3K8GJ98ZQNJKN",
+    "name": "Magnification or minimization"
+  },
+  {
+    "thought": "When my friends make mistakes they're no big deal, but when I make one it's huge and unforgivable.",
+    "expected": "01M6F0VJ1DEGR3K8GJ98ZQNJKN",
+    "name": "Magnification or minimization"
+  },
+  {
+    "thought": "I was two minutes late to the meeting, and that is a terrible, enormous problem.",
+    "expected": "01M6F0VJ1DEGR3K8GJ98ZQNJKN",
+    "name": "Magnification or minimization"
+  },
+  {
+    "thought": "Sure, I kept my temper with the kids all week, but that's tiny compared to how often I've failed them.",
+    "expected": "01M6F0VJ1DEGR3K8GJ98ZQNJKN",
+    "name": "Magnification or minimization"
+  },
+  {
+    "thought": "I feel so guilty, so I must have done something terrible.",
+    "expected": "01M6F0VJ1PN5RFQ7G09RW0CNFM",
+    "name": "Emotional reasoning"
+  },
+  {
+    "thought": "I feel overwhelmed by these bills, so my money situation must be hopeless.",
+    "expected": "01M6F0VJ1PN5RFQ7G09RW0CNFM",
+    "name": "Emotional reasoning"
+  },
+  {
+    "thought": "I feel like a bad mother, so I must be one.",
+    "expected": "01M6F0VJ1PN5RFQ7G09RW0CNFM",
+    "name": "Emotional reasoning"
+  },
+  {
+    "thought": "I feel like an outsider at family dinners, which tells me they don't really want me there.",
+    "expected": "01M6F0VJ1PN5RFQ7G09RW0CNFM",
+    "name": "Emotional reasoning"
+  },
+  {
+    "thought": "I feel stupid in these meetings, which shows I really am stupid.",
+    "expected": "01M6F0VJ1PN5RFQ7G09RW0CNFM",
+    "name": "Emotional reasoning"
+  },
+  {
+    "thought": "I should be able to handle all of this without asking anyone for help.",
+    "expected": "01M6F0VJ1EWNHNVDVYWWF3D5QR",
+    "name": "Should statements"
+  },
+  {
+    "thought": "My brother ought to call me more often; he should know better.",
+    "expected": "01M6F0VJ1EWNHNVDVYWWF3D5QR",
+    "name": "Should statements"
+  },
+  {
+    "thought": "I must never make a mistake at work.",
+    "expected": "01M6F0VJ1EWNHNVDVYWWF3D5QR",
+    "name": "Should statements"
+  },
+  {
+    "thought": "I shouldn't have eaten that dessert; I'm supposed to have more willpower than that.",
+    "expected": "01M6F0VJ1EWNHNVDVYWWF3D5QR",
+    "name": "Should statements"
+  },
+  {
+    "thought": "A good daughter would visit her parents every single weekend.",
+    "expected": "01M6F0VJ1EWNHNVDVYWWF3D5QR",
+    "name": "Should statements"
+  },
+  {
+    "thought": "I forgot the meeting. I'm such an idiot.",
+    "expected": "01M6F0VJ1F46R9Z1PBTNCK806B",
+    "name": "Labeling"
+  },
+  {
+    "thought": "He cut me off in traffic. What a jerk.",
+    "expected": "01M6F0VJ1F46R9Z1PBTNCK806B",
+    "name": "Labeling"
+  },
+  {
+    "thought": "I didn't get the job. I'm a loser.",
+    "expected": "01M6F0VJ1F46R9Z1PBTNCK806B",
+    "name": "Labeling"
+  },
+  {
+    "thought": "I couldn't fix the leak myself. Some husband I am, a useless failure.",
+    "expected": "01M6F0VJ1F46R9Z1PBTNCK806B",
+    "name": "Labeling"
+  },
+  {
+    "thought": "My sister borrowed money and hasn't paid it back; she's a freeloader.",
+    "expected": "01M6F0VJ1F46R9Z1PBTNCK806B",
+    "name": "Labeling"
+  },
+  {
+    "thought": "My son got a bad grade, and it's all my fault.",
+    "expected": "01M6F0VJ1Q7WHVS4YXT20RB1CT",
+    "name": "Personalization and blame"
+  },
+  {
+    "thought": "Our team lost the client, and it's entirely because of me.",
+    "expected": "01M6F0VJ1Q7WHVS4YXT20RB1CT",
+    "name": "Personalization and blame"
+  },
+  {
+    "thought": "My partner is in a bad mood tonight; it must be something I did.",
+    "expected": "01M6F0VJ1Q7WHVS4YXT20RB1CT",
+    "name": "Personalization and blame"
+  },
+  {
+    "thought": "Every problem in our marriage is my wife's fault.",
+    "expected": "01M6F0VJ1Q7WHVS4YXT20RB1CT",
+    "name": "Personalization and blame"
+  },
+  {
+    "thought": "My doctor is to blame for my weight; if he had warned me sooner I'd be fine.",
+    "expected": "01M6F0VJ1Q7WHVS4YXT20RB1CT",
+    "name": "Personalization and blame"
+  },
+  {
+    "thought": "I have a dentist appointment at three on Tuesday.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  },
+  {
+    "thought": "The meeting went okay; a few points need work, and I'll fix them tomorrow.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  },
+  {
+    "thought": "I'm nervous about the interview, but I've prepared and I'll do my best.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  },
+  {
+    "thought": "My sister and I disagreed about the holiday plans; we'll talk again on Sunday.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  },
+  {
+    "thought": "I spent more than planned this month, so I'll cook at home more next month.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  },
+  {
+    "thought": "I've had a cough for two weeks, so I'm going to call the doctor.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  },
+  {
+    "thought": "My friend hasn't answered yet; she's probably busy, and I'll check in later.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  },
+  {
+    "thought": "I made a mistake in the report, told my manager, and we fixed it together.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  },
+  {
+    "thought": "I feel sad today because my grandmother died last week.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  },
+  {
+    "thought": "I should leave by eight to catch the train.",
+    "expected": "01M6F0VJ1GF21DNPXG5MWNFB9H",
+    "name": "No trap"
+  }
+]

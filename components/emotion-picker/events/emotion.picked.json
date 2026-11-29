@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The user picked a feeling in an emotion picker, or let go of its How strong slider: the feeling and its strength as the picker now shows them. The view that holds the picker saves them with its own record.",
+  "type": "object",
+  "properties": {
+    "for": {
+      "type": "string",
+      "pattern": "^[A-Za-z][\\w-]*$",
+      "description": "The id of the picker's tag, which the view that drew it gave it (8), so that view knows the pick is for it."
+    },
+    "emotion": {
+      "type": "string",
+      "description": "The feeling's word, as shown, such as Anxious; empty when the user cleared the word."
+    },
+    "energy": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -1,
+      "maximum": 1,
+      "description": "Where the word sits on the energy axis, from -1 (low) to 1 (high); null for a word of the user's own or none."
+    },
+    "pleasantness": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -1,
+      "maximum": 1,
+      "description": "Where the word sits on the pleasantness axis, from -1 (unpleasant) to 1 (pleasant); null for a word of the user's own or none."
+    },
+    "intensity": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 5,
+      "description": "How strong the feeling is, from 0 to 100 in steps of 5; null until the slider is set."
+    },
+    "mapped": {
+      "type": "boolean",
+      "description": "True when the word is one of the picker's own words, with a place on its grid; false for a word of the user's own or none."
+    }
+  },
+  "required": [
+    "for",
+    "emotion",
+    "energy",
+    "pleasantness",
+    "intensity",
+    "mapped"
+  ],
+  "additionalProperties": false
+}

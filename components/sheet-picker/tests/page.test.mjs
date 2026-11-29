@@ -16,11 +16,11 @@ const FEATURES = ["choice-points", "usage", "slip-box", "reading-aloud", "book-e
 // The product profile's preferences (12, Two profiles), with Vim keys on.
 const VIM_ON = JSON.stringify({ vimKeys: true });
 
-async function open(browser, { vim = false, phone = false } = {}) {
+async function open(browser, { vim = false, phone = false, features = FEATURES } = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   context.setDefaultTimeout(4000);
   await signedIn(context, forgeCookie("sheet-picker"));
-  await context.route(/\/api\/flags$/, (route) => route.fulfill({ json: { off: [], hidden: [], released: FEATURES, shown: FEATURES } }));
+  await context.route(/\/api\/flags$/, (route) => route.fulfill({ json: { off: [], hidden: [], released: features, shown: features } }));
   if (vim) await context.addInitScript((v) => localStorage.setItem("settings:product", v), VIM_ON);
   if (phone) await context.addInitScript(() => localStorage.setItem("viewport", "phone"));
   const page = await context.newPage();
@@ -43,7 +43,7 @@ const keyboardAt = (page) =>
     const within = (name) => document.querySelector(name).matches(":focus-within");
     const picker = document.querySelector("sheet-picker").shadowRoot.activeElement;
     if (picker) return picker.classList.contains("pick") ? picker.dataset.id : "row";
-    for (const name of ["values-sheet", "choice-point-cards", "wheel-sheet"]) {
+    for (const name of ["values-sheet", "choice-point-cards", "thought-record-cards", "wheel-sheet"]) {
       if (within(name)) {
         const active = document.querySelector(name).shadowRoot.activeElement;
         return `${name}:${active?.closest(".box")?.dataset.field ?? active?.dataset?.i ?? active?.className}`;
@@ -145,6 +145,37 @@ for (const engine of ENGINES.filter((e) => e.name === "webkit")) {
         assert.deepEqual(tops, [...tops].sort((a, b) => a - b), "the sheets stand in the page's order, the row last");
         await row.click();
         assert.deepEqual(await names(picker), ["Choice point", "Wheel of Life"], "a day can hold several");
+        assert.deepEqual(problems, []);
+      } finally {
+        await context.close();
+      }
+    });
+
+    // Browser: a gesture.
+    test("with its feature shown, Thought record stands after Choice point, is added below the choice points, and stays listed", async () => {
+      const { context, page, problems, picker } = await open(browser, { features: [...FEATURES, "thought-records"] });
+      try {
+        const row = picker.locator(".new");
+        await row.click();
+        assert.deepEqual(await names(picker), ["Your values", "Choice point", "Thought record", "Wheel of Life"]);
+        assert.equal(await picker.locator('.pick[data-id="thought-record"] .cat').innerText(), "CBT");
+        await picker.locator('.pick[data-id="choice-point"]').click();
+        await until(async () => (await keyboardAt(page)) === "choice-point-cards:situation");
+        await page.keyboard.type("Dinner");
+        await page.locator("choice-point-cards .done").click();
+        await page.locator("choice-point-cards .card").waitFor();
+
+        await row.click();
+        await picker.locator('.pick[data-id="thought-record"]').click();
+        await until(async () => (await keyboardAt(page)) === "thought-record-cards:situation");
+        await page.keyboard.type("Meeting moved");
+        await page.locator("thought-record-cards .done").click();
+        await page.locator("thought-record-cards .card").waitFor();
+
+        const tops = await page.evaluate(() => ["choice-point-cards", "thought-record-cards", "sheet-picker"].map((n) => document.querySelector(n).getBoundingClientRect().top));
+        assert.deepEqual(tops, [...tops].sort((a, b) => a - b), "the sheets stand in the page's order, the row last");
+        await row.click();
+        assert.deepEqual(await names(picker), ["Your values", "Choice point", "Thought record", "Wheel of Life"], "a day can hold several");
         assert.deepEqual(problems, []);
       } finally {
         await context.close();

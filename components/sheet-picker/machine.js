@@ -26,6 +26,14 @@ export const SHEETS = [
     what: "Look at one hard moment: moving away from what matters, or towards it.",
   },
   {
+    id: "thought-record",
+    target: "thought-record-cards",
+    feature: "thought-records",
+    name: "Thought record",
+    category: "CBT",
+    what: "Catch one upsetting thought, name its thinking trap, and write a more balanced one.",
+  },
+  {
     id: "wheel",
     target: "wheel-sheet",
     feature: "wheel-of-life",
@@ -71,6 +79,7 @@ export const writable = (context) => context.dayWritable ?? context.day === date
 const offered = {
   values: (context) => context.placed === false,
   "choice-point": () => true,
+  "thought-record": () => true,
   prompts: () => true,
   wheel: (context) => context.wheels !== null && !context.wheels.some((w) => w.day === context.day),
   matrix: (context) => context.matrices !== null && !context.matrices.some((m) => m.day === context.day),
@@ -131,8 +140,8 @@ export const machine = setup({
       "The last row of today's journal page, + Add sheet, which opens a list of the sheets in " +
       "place, each with its name, one line of description and a category label. It keeps that " +
       "fixed list itself, so the journal knows no kind of sheet: Your values (ACT), Choice point " +
-      "(ACT), Wheel of Life (Coaching) and Eisenhower Matrix (Planning) and Journal prompts (Writing). Your values, Wheel of " +
-      "Life and Eisenhower Matrix leave the list while they are on the day; Choice point and Journal prompts stay, because a day can hold several. A sheet whose " +
+      "(ACT), Thought record (CBT), Wheel of Life (Coaching), Eisenhower Matrix (Planning) and Journal prompts (Writing). Your values, Wheel of " +
+      "Life and Eisenhower Matrix leave the list while they are on the day; Choice point, Thought record and Journal prompts stay, because a day can hold several. A sheet whose " +
       "feature is hidden is not listed, and with nothing to list the row is hidden and takes no " +
       "room. An earlier day, or a day that can no longer be written, has no row. Pressing the row " +
       "opens the list with the keyboard on its first entry; the list closes with Escape or a " +
@@ -142,12 +151,12 @@ export const machine = setup({
       "which closes the list, adds the sheet and gives it the keyboard. With the list closed, j " +
       "and k are left to the journal page, which hands the keyboard to the row from what stands " +
       "above it and moves it back up from the row. A sheet that went while it held the keyboard " +
-      "after a key, such as a choice point deleted or a wheel left untouched, puts the keyboard " +
+      "after a key, such as a choice point or a thought record deleted or a wheel left untouched, puts the keyboard " +
       "on this row; on a day without the row it goes to the day's text.",
     kind: "view",
     emits: [],
     asks: ["values: read", "wheels: list", "matrices: list", "flags: read", "settings: read"],
-    sends: ["values-sheet: add", "choice-point-cards: add", "wheel-sheet: add", "matrix-sheet: add", "prompt-sheet: add"],
+    sends: ["values-sheet: add", "choice-point-cards: add", "thought-record-cards: add", "wheel-sheet: add", "matrix-sheet: add", "prompt-sheet: add"],
     attributes: [],
   },
   context: ({ input }) => ({

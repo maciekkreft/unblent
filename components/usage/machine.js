@@ -350,6 +350,8 @@ export const machine = setup({
       "choice-point.saved": "choice",
       "wheel.saved": "journal",
       "matrix.saved": "journal",
+      "thought-record.saved": "journal",
+      "emotion.picked": "journal",
       "prompt-sheet.saved": "journal",
       "prompt-set.saved": "journal",
       "values.saved": "values",
