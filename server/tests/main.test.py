@@ -26,12 +26,12 @@ def _request(path: str) -> Reply:
 
 class ServerEntry(unittest.TestCase):
     def test_root_serves_the_product(self):
-        # Section 8: / is the product app page (pages/index.html), served no-cache
+        # Section 8: / is the product app page (pages/index.html), served no-store
         # like the other pages, not a redirect into the workshop.
         res = _request("/")
         self.assertEqual(res.status, 200)
         self.assertTrue(res.headers.get("Content-Type", "").startswith("text/html"))
-        self.assertEqual(res.headers.get("Cache-Control"), "no-cache")
+        self.assertEqual(res.headers.get("Cache-Control"), "no-store")
 
     def test_icons_are_served(self):
         # Section 11.1: the addresses browsers request on their own carry the app's icon.
@@ -58,7 +58,7 @@ class ServerEntry(unittest.TestCase):
         # Section 11.1: /try/<name> serves pages/try/<name>.html, 404 otherwise.
         res = _request("/try/evaluators")
         self.assertEqual(res.status, 200)
-        self.assertEqual(res.headers.get("Cache-Control"), "no-cache")
+        self.assertEqual(res.headers.get("Cache-Control"), "no-store")
         self.assertEqual(_request("/try/does-not-exist").status, 404)
         self.assertEqual(_request("/try/foo%2F..%2Fbar").status, 404)
 
@@ -67,7 +67,7 @@ class ServerEntry(unittest.TestCase):
         self.assertEqual(_request("/design/tokens").status, 404)
         self.assertEqual(_request("/apps/notes").status, 404)
 
-    def test_static_responses_are_no_cache(self):
+    def test_static_responses_are_no_store(self):
         # The header the edit-and-reload story rests on, on every static mount.
         for path in (
             "/static/tokens/tokens.css",
@@ -79,7 +79,7 @@ class ServerEntry(unittest.TestCase):
         ):
             res = _request(path)
             self.assertEqual(res.status, 200, path)
-            self.assertEqual(res.headers.get("Cache-Control"), "no-cache", path)
+            self.assertEqual(res.headers.get("Cache-Control"), "no-store", path)
 
     def test_source_and_tests_never_served(self):
         # Section 11.1: a component's server/ and tests/ must not reach the browser.

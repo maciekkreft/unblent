@@ -552,17 +552,19 @@ Static serving is namespaced so the future app can own `/`:
 
 | URL | Serves |
 |---|---|
-| `/static/vendor/…`, `/static/components/…`, `/static/tokens/…` | those directories, `Cache-Control: no-cache` |
-| `/static/bus/…` | the bus, `Cache-Control: no-cache`; its `tests/` are never served |
-| `/static/composer/…` | the composer, `Cache-Control: no-cache`; its `tests/` are never served |
-| `/static/store/…` | the store interface, `Cache-Control: no-cache`; its `tests/` are never served |
-| `/static/editor/…` | the editor kit, `Cache-Control: no-cache`; its `tests/` are never served |
+| `/static/vendor/…`, `/static/components/…`, `/static/tokens/…` | those directories, `Cache-Control: no-store` |
+| `/static/bus/…` | the bus, `Cache-Control: no-store`; its `tests/` are never served |
+| `/static/composer/…` | the composer, `Cache-Control: no-store`; its `tests/` are never served |
+| `/static/store/…` | the store interface, `Cache-Control: no-store`; its `tests/` are never served |
+| `/static/editor/…` | the editor kit, `Cache-Control: no-store`; its `tests/` are never served |
 | `/workshop/design/<name>` | `pages/workshop/design/<name>.html`, 404 if missing |
 | `/workshop/apps/<name>` | `pages/workshop/apps/<name>.html`, 404 if missing |
 | `/try/<name>` | `pages/try/<name>.html`, 404 if missing |
 | `/api/<component>/…` | that component's router (discovered by the walk) |
 | `/` | `pages/index.html`, the product |
 | `/favicon.ico`, `/apple-touch-icon.png` | the app's icon, the same mark as the Mac app |
+
+The static files and the pages are served `Cache-Control: no-store`, so the browser keeps no copy of them, because Chromium fails to re-check about 380 cached files when a page is reloaded.
 
 A component's `server/` (its Python server module) and `tests/` are never served: the static mount for `components/` 404s any path that dips into them, so source and tests never reach the browser.
 

@@ -34,16 +34,21 @@ ICONS = Path(__file__).resolve().parent / "icons"
 _BLOCKED_SEGMENTS = {"server", "tests"}
 
 
-class RevalidatingStaticFiles(StaticFiles):
-    """Revalidate every response, so an edit is visible on reload without a build step."""
+# Section 11.1: no-store, so an edit is visible on reload without a build step. Not
+# no-cache: on a reload Chromium fails to re-check about 380 cached files at once
+# (net::ERR_INSUFFICIENT_RESOURCES), and a file never stored is never re-checked.
+_NO_STORE = {"Cache-Control": "no-store"}
+
+
+class UncachedStaticFiles(StaticFiles):
 
     async def get_response(self, path: str, scope: Scope) -> Response:
         response = await super().get_response(path, scope)
-        response.headers["Cache-Control"] = "no-cache"
+        response.headers.update(_NO_STORE)
         return response
 
 
-class ComponentStaticFiles(RevalidatingStaticFiles):
+class ComponentStaticFiles(UncachedStaticFiles):
 
     async def get_response(self, path: str, scope: Scope) -> Response:
         if _BLOCKED_SEGMENTS.intersection(path.split("/")):
@@ -89,9 +94,9 @@ _include_component_routers()
 # every request straight on.
 app.add_middleware(Relay)
 
-app.mount("/static/vendor", RevalidatingStaticFiles(directory=VENDOR), name="vendor")
+app.mount("/static/vendor", UncachedStaticFiles(directory=VENDOR), name="vendor")
 app.mount("/static/components", ComponentStaticFiles(directory=COMPONENTS), name="components")
-app.mount("/static/tokens", RevalidatingStaticFiles(directory=TOKENS), name="tokens")
+app.mount("/static/tokens", UncachedStaticFiles(directory=TOKENS), name="tokens")
 # ComponentStaticFiles so the bus's tests/ 404, the same as a component's (11.1).
 app.mount("/static/bus", ComponentStaticFiles(directory=BUS), name="bus")
 # The store interface (11.1), served like the bus; its tests/ 404 the same way.
@@ -106,8 +111,9 @@ app.mount("/static/editor", ComponentStaticFiles(directory=EDITOR), name="editor
 @app.api_route("/", methods=["GET", "HEAD"])
 async def index() -> FileResponse:
     # The product (architecture.md 8, 11.1): the app page at /. The workshop lives
-    # under /workshop/; everything else is the product.
-    return FileResponse(INDEX, headers={"Cache-Control": "no-cache"})
+    # under /workshop/; everything else is the product. Pages are no-store like the
+    # files they load (11.1).
+    return FileResponse(INDEX, headers=_NO_STORE)
 
 
 # Section 11.1: a page may not link an icon (8), so the entry answers the addresses
@@ -130,7 +136,7 @@ async def design_page(name: str) -> FileResponse:
     page = PAGES_DESIGN / f"{name}.html"
     if not page.is_file() or page.parent != PAGES_DESIGN:
         raise HTTPException(status_code=404)
-    return FileResponse(page, headers={"Cache-Control": "no-cache"})
+    return FileResponse(page, headers=_NO_STORE)
 
 
 @app.api_route("/workshop/apps/{name}", methods=["GET", "HEAD"])
@@ -138,7 +144,7 @@ async def app_page(name: str) -> FileResponse:
     page = PAGES_APPS / f"{name}.html"
     if not page.is_file() or page.parent != PAGES_APPS:
         raise HTTPException(status_code=404)
-    return FileResponse(page, headers={"Cache-Control": "no-cache"})
+    return FileResponse(page, headers=_NO_STORE)
 
 
 # A try page (8, 11.1): one tool shared by a link with someone who has no account.
@@ -147,4 +153,4 @@ async def try_page(name: str) -> FileResponse:
     page = PAGES_TRY / f"{name}.html"
     if not page.is_file() or page.parent != PAGES_TRY:
         raise HTTPException(status_code=404)
-    return FileResponse(page, headers={"Cache-Control": "no-cache"})
+    return FileResponse(page, headers=_NO_STORE)

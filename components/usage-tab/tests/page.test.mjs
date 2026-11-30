@@ -153,8 +153,9 @@ for (const engine of ENGINES.filter((e) => e.name === "webkit")) {
         const share = tab.getByRole("switch", { name: "Share usage statistics from this device" });
         await share.waitFor();
         assert.equal(await share.isChecked(), false);
-        // Off, the tab shows this device's own time, here nothing yet.
-        assert.ok((await text(tab)).includes("Counting from now."));
+        // Off, the tab shows this device's own time, here nothing yet; the summary
+        // arrives after the switch is drawn.
+        await tab.getByText("Counting from now.").waitFor();
         assert.equal(await tab.getByRole("button", { name: "Week" }).count(), 1, "the range is offered while off");
         await share.click();
         await tab.locator(".chip").first().waitFor();
