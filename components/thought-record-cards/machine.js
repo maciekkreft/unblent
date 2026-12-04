@@ -212,7 +212,7 @@ export function trapField(context, draft) {
       tag: suggested?.id === o.id ? (suggestion.sure ? "Suggested" : "Not sure") : null,
     })),
     why: suggested ? { name: suggested.name, description: typeof suggested.description === "string" ? suggested.description : "" } : null,
-    hint: draft.trap === null && !suggested && !draft.thought.trim() ? "Jev suggests one once the thought is written." : null,
+    hint: draft.trap === null && !suggested && !draft.thought.trim() ? "The app suggests one once the thought is written." : null,
   };
 }
 
@@ -326,7 +326,7 @@ export const machine = setup({
       "Balanced thought; and, once a feeling is picked, \"<feeling> now\", the same picker with " +
       "the word fixed, showing only its slider with the earlier rating marked; then Delete and " +
       "Done. Thinking trap shows the options of the Thinking traps evaluator as chips; until " +
-      "there is a thought it says Jev suggests one once the thought is written. Once the thought " +
+      "there is a thought it says \"The app suggests one once the thought is written.\" Once the thought " +
       "is written and left, the app suggests a trap: its chip is tagged Suggested, or Not sure " +
       "with a dashed tag when the app is not sure, and a line under the chips says what that " +
       "trap is. Pressing a chip chooses it, and the tag and the line go. While the Thinking " +

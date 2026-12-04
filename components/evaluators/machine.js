@@ -340,7 +340,8 @@ const promptShown = (context) => context.flagged === true && !context.hidden.inc
 // trap a thought falls into, and finds it, the question and the No trap option by these
 // fixed ids. They are the ids the Mac's bundled Thinking traps (mac/checks/evaluators.json)
 // has always had, so a Mac that already holds that row shows one evaluator, not two, and
-// its stored row wins as for Eisenhower. Kept with the Journal.
+// its stored row wins as for Eisenhower, unless it is still the bundle's of 0.5.0 to 0.10.0
+// (TRAPS_BUNDLED). Kept with the Journal.
 export const TRAPS = TRAPS_ID;
 export const TRAP_QUESTION = "01M6F0VJ1JRXDB4YJK2Z78V2AW";
 export const NO_TRAP = "01M6F0VJ1GF21DNPXG5MWNFB9H";
@@ -373,9 +374,39 @@ const TRAPS_DEFAULT = {
   ],
 };
 
+// The Thinking traps every Mac app from 0.5.0 to 0.10.0 was given from its bundle: six
+// traps, switched off. A row still holding exactly this was never changed by its user, so
+// it shows the built-in wording, with its own switch, place and version; nothing is
+// written until the user changes it. A row the user changed in any way stays theirs.
+const TRAPS_BUNDLED = {
+  name: "Thinking traps",
+  description: "Names the thinking trap a thought falls into, if any. Write #thinking-traps above a list of thoughts.",
+  on: false,
+  questions: [
+    {
+      id: TRAP_QUESTION,
+      kind: "pick",
+      text: "Which thinking trap, if any, does this thought fall into?",
+      options: [
+        trap("01M6F0VJ1AQZ0J2TX9PAN7YR85", "All-or-nothing", "Sees things in only two categories, with no middle ground, often with words such as always, never or ruined."),
+        trap("01M6F0VJ1BAWPA1K3D771AQ3EJ", "Mind reading", "Assumes to know what other people think or feel without their saying so."),
+        trap("01M6F0VJ1CRTJJYFPV07BR82TN", "Fortune telling", "Predicts that things will turn out badly, as if the future were already known."),
+        trap("01M6F0VJ1DEGR3K8GJ98ZQNJKN", "Catastrophising", "Treats a setback as a disaster, or expects the worst possible outcome."),
+        trap("01M6F0VJ1EWNHNVDVYWWF3D5QR", "Should statements", "Holds oneself or others to fixed rules of how things should or must be."),
+        trap("01M6F0VJ1F46R9Z1PBTNCK806B", "Labelling", "Sums up oneself or another person in one harsh word, such as a failure or an idiot."),
+        trap(NO_TRAP, "No trap", "A balanced thought, a plain fact or a plan, that falls into none of these traps.", "check"),
+      ],
+    },
+  ],
+};
+const wording = (r) => JSON.stringify([r.name, r.description, r.on, questionsOf(r.questions)]);
+const BUNDLED_WORDING = wording(record({ id: TRAPS, book: JOURNAL, ...TRAPS_BUNDLED }));
+const DEFAULT_WORDING = { name: TRAPS_DEFAULT.name, description: TRAPS_DEFAULT.description, questions: questionsOf(TRAPS_DEFAULT.questions) };
+
 const thinkingTraps = (context) => {
   const r = context.evaluators.get(TRAPS);
-  return visible(r) ? r : record(TRAPS_DEFAULT);
+  if (!visible(r)) return record(TRAPS_DEFAULT);
+  return wording(r) === BUNDLED_WORDING ? { ...r, ...DEFAULT_WORDING } : r;
 };
 
 // Listed while `flags` reports Thought Record shown, by the same rule as Eisenhower. A row
@@ -400,7 +431,7 @@ function say(context, enqueue, r) {
   if (r.id === EISENHOWER && !eisenhowerShown(context)) return;
   if (r.id === PROMPT && !promptShown(context)) return;
   if (r.id === TRAPS && !trapsListed(context)) return;
-  const evaluator = announce(context, r);
+  const evaluator = announce(context, r.id === TRAPS ? thinkingTraps(context) : r);
   enqueue.emit({ type: "evaluator.changed", evaluator });
 }
 
@@ -814,7 +845,8 @@ function applyMove(context, event, enqueue) {
 function place(context, enqueue, current, position, placeStep) {
   // A built-in evaluator not yet stored is written whole, so the server has a row to place.
   if (builtIn(current.id) && !visible(context.evaluators.get(current.id))) return commit(context, enqueue, { ...current, position, placeStep });
-  const r = { ...current, position, placeStep };
+  // A move keeps what is stored, so an untouched bundled Thinking traps stays untouched.
+  const r = { ...(current.id === TRAPS ? context.evaluators.get(TRAPS) : current), position, placeStep };
   context.evaluators.set(r.id, r);
   enqueue(() => context.store.put(r).catch(() => {}));
   if (context.userId != null) {
@@ -1314,7 +1346,10 @@ export const machine = setup({
       "before `flags` answers and not on a try page, except that once it is stored it is listed " +
       "whatever the feature, as the user's own are: so a Mac that holds the bundled row, with its " +
       "own spelling and switch, shows that row, once, and keeps its #thinking-traps checks while " +
-      "Thought Record is held back. A change to it on a Mac that deleted the bundled row brings " +
+      "Thought Record is held back. A row still exactly as the Mac apps 0.5.0 to 0.10.0 were given " +
+      "it, six traps and switched off, was never changed by its user, so it shows the ten traps " +
+      "with its own switch and place, and nothing is written until the user changes it; a row " +
+      "changed in any way stays as its user left it. A change to it on a Mac that deleted the bundled row brings " +
       "it back with a restore write. Until moved, the built-in ones go at the end of the list: " +
       "Eisenhower, Answers the prompt, Your values, then Thinking traps. The admin ticks evaluators as starters for a try " +
       "page (`starterFor`, by the page's name); the server keeps a copy of the ticked ones for " +

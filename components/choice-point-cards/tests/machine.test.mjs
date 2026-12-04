@@ -517,7 +517,7 @@ test("a hint names what was checked and its answer, and how sure Jev is shows as
   const call = marksOf(TOWARDS_BOX, done("Call Anna", [ans(Q1, BEH, "Behavioral Goal", 0.7), ans(Q2, OVERT, "Overt behavior", 0.97)]), EVALUATORS);
   assert.equal(sayMarks(call), "Therapy Goal: Behavioral Goal · Behavior: Overt behavior", "a question's short name before the evaluator's");
   const unnamed = EVALUATORS.map((e) => ({ ...e, name: " " }));
-  assert.equal(sayMarks(marksOf(TOWARDS_BOX, done("Feel calm", [ans(Q1, EMO, "Emotional Goal", 0.9)]), unnamed)), "Jev: Emotional Goal, you expect Behavioral Goal", "nothing else to name: Jev, so the form stays");
+  assert.equal(sayMarks(marksOf(TOWARDS_BOX, done("Feel calm", [ans(Q1, EMO, "Emotional Goal", 0.9)]), unnamed)), "Evaluator: Emotional Goal, you expect Behavioral Goal", "nothing else to name: Evaluator, so the form stays");
   assert.equal(sayMarks([{ pending: true }]), "Checking…");
   assert.deepEqual(call.map((m) => m.sure), [0.67, 1], "solid when sure, faded when not");
   assert.equal(sureOf(0.5), 0.33);

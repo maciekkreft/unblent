@@ -289,7 +289,7 @@ test("the trap part: chips from the evaluator, the suggestion's tag and line whi
   assert.equal(chosen.why, null);
 
   const fresh = trapField({ evaluators: EVALUATORS, thoughtRecords: [] }, tr(B, TODAY));
-  assert.equal(fresh.hint, "Jev suggests one once the thought is written.");
+  assert.equal(fresh.hint, "The app suggests one once the thought is written.");
   assert.equal(trapField({ evaluators: EVALUATORS, thoughtRecords: [] }, tr(B, TODAY, { thought: "x" })).hint, null);
 
   assert.equal(trapField({ evaluators: [], thoughtRecords: [] }, draft), null, "no evaluator listed, no trap part");

@@ -209,7 +209,7 @@ for (const engine of ENGINES.filter((e) => e.name === "webkit")) {
         await page.route("**/api/llm/decide", (route) => route.fulfill({ json: { answers: [{ id: QUESTION, p: 0.92, choice: MIND }], inputTokens: 1, ms: 1 } }));
         await page.goto(PAGE, { waitUntil: "domcontentloaded" });
         await cards.locator(".card").click();
-        await cards.locator(".hint", { hasText: "Jev suggests one once the thought is written." }).waitFor();
+        await cards.locator(".hint", { hasText: "The app suggests one once the thought is written." }).waitFor();
         await cards.locator('.box[data-field="thought"] .cm-content').click();
         await page.keyboard.type("She is ignoring me");
         await page.keyboard.press("Tab");

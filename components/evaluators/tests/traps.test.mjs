@@ -199,3 +199,97 @@ test("the Mac's bundled Thinking traps has the built-in wording, so both name th
   await flush();
   assert.deepEqual(words(rows.find((r) => r.id === TRAPS)), words(await traps(actor)));
 });
+
+// The row every Mac app from 0.5.0 to 0.10.0 was given (mac/checks/evaluators.json at
+// v0.10.0), as the server keeps it.
+const given = (extra = {}) => ({
+  id: TRAPS,
+  book: JOURNAL,
+  name: "Thinking traps",
+  description: "Names the thinking trap a thought falls into, if any. Write #thinking-traps above a list of thoughts.",
+  on: false,
+  questions: [
+    {
+      id: TRAP_QUESTION,
+      on: true,
+      kind: "pick",
+      text: "Which thinking trap, if any, does this thought fall into?",
+      yes: "",
+      no: "",
+      options: [
+        { id: "01M6F0VJ1AQZ0J2TX9PAN7YR85", name: "All-or-nothing", description: "Sees things in only two categories, with no middle ground, often with words such as always, never or ruined.", icon: "brain" },
+        { id: "01M6F0VJ1BAWPA1K3D771AQ3EJ", name: "Mind reading", description: "Assumes to know what other people think or feel without their saying so.", icon: "brain" },
+        { id: "01M6F0VJ1CRTJJYFPV07BR82TN", name: "Fortune telling", description: "Predicts that things will turn out badly, as if the future were already known.", icon: "brain" },
+        { id: "01M6F0VJ1DEGR3K8GJ98ZQNJKN", name: "Catastrophising", description: "Treats a setback as a disaster, or expects the worst possible outcome.", icon: "brain" },
+        { id: "01M6F0VJ1EWNHNVDVYWWF3D5QR", name: "Should statements", description: "Holds oneself or others to fixed rules of how things should or must be.", icon: "brain" },
+        { id: "01M6F0VJ1F46R9Z1PBTNCK806B", name: "Labelling", description: "Sums up oneself or another person in one harsh word, such as a failure or an idiot.", icon: "brain" },
+        { id: NO_TRAP, name: "No trap", description: "A balanced thought, a plain fact or a plan, that falls into none of these traps.", icon: "check" },
+      ],
+    },
+  ],
+  version: 3,
+  position: null,
+  ...extra,
+});
+const optionNames = (e) => e.questions[0].options.map((o) => o.name);
+
+test("a Mac's untouched row from 0.5.0 to 0.10.0 shows the ten traps, with its own switch, and writes nothing", async () => {
+  const { actor: fresh } = start();
+  await flush();
+  const built = await traps(fresh);
+  for (const hidden of [[], ["thought-records"]]) {
+    const { actor, store, changed } = start({ hidden, rows: [given()] });
+    await flush();
+    const all = await list(actor);
+    assert.equal(all.filter((e) => e.id === TRAPS).length, 1, "one, not two");
+    const e = all.find((x) => x.id === TRAPS);
+    assert.deepEqual(optionNames(e), optionNames(built), "the ten traps and No trap");
+    assert.equal(e.description, built.description);
+    assert.equal(e.on, false, "its own switch, as a new Mac's bundled row has");
+    actor.send({ type: "flags.changed", off: [], hidden: [] });
+    await flush();
+    for (const x of changed.filter((c) => c.id === TRAPS)) assert.deepEqual(optionNames(x), optionNames(built), "announced with the ten traps");
+    assert.equal(store.rows.get(TRAPS).questions[0].options.length, 7, "nothing written");
+    assert.equal(store.rows.get(TRAPS).version, 3);
+  }
+});
+
+test("a move keeps the untouched row untouched; a save makes it the user's, and Undo shows the ten traps again", async () => {
+  const id = "01ARZ3NDEKTSV4RRFFQ69G5EV1";
+  const { actor, store, steps } = start({ rows: [given(), { id, book: JOURNAL, name: "Mine", on: true, questions: [], version: 1 }] });
+  await flush();
+  actor.send({ type: "evaluator.moved", id: TRAPS, after: null, before: id });
+  await flush();
+  assert.equal(store.rows.get(TRAPS).questions[0].options.length, 7, "a move writes only the place");
+  assert.equal((await list(actor))[0].id, TRAPS, "moved first");
+  assert.equal(optionNames(await traps(actor)).length, 11);
+  const was = await traps(actor);
+  actor.send({ type: "evaluator.saved", id: TRAPS, book: JOURNAL, name: "Traps", description: was.description, questions: was.questions, left: true });
+  await flush();
+  assert.equal(store.rows.get(TRAPS).name, "Traps");
+  assert.deepEqual(optionNames(store.rows.get(TRAPS)), optionNames(was), "the user's row holds what they saw");
+  const save = steps.at(-1);
+  actor.send({ type: "step.undone", id: save.id, owner: "evaluators", payload: save.undo });
+  await flush();
+  const back = await traps(actor);
+  assert.equal(back.name, "Thinking traps");
+  assert.deepEqual(optionNames(back), optionNames(was));
+});
+
+test("a row its user changed in any way keeps their wording", async () => {
+  const changes = [
+    { name: "My traps" },
+    { description: "Mine" },
+    { on: true },
+    { questions: [{ ...given().questions[0], text: "Which trap?" }] },
+    { questions: [{ ...given().questions[0], options: given().questions[0].options.slice(1) }] },
+    { questions: [{ ...given().questions[0], options: given().questions[0].options.map((o, i) => (i === 1 ? { ...o, description: "Guesses." } : o)) }] },
+  ];
+  for (const change of changes) {
+    const { actor } = start({ rows: [given(change)] });
+    await flush();
+    const e = await traps(actor);
+    assert.ok(optionNames(e).includes("Catastrophising") || optionNames(e).includes("Mind reading"), JSON.stringify(change));
+    assert.ok(!optionNames(e).includes("Overgeneralization"), JSON.stringify(change));
+  }
+});

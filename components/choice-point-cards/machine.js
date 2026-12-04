@@ -206,7 +206,7 @@ const expectedName = (evaluator, questionId, option) => {
 // told apart ("Thinking traps: None"): the question's short name, else the evaluator's,
 // so every hint has the one form "<what was checked>: <answer>".
 const named = (x) => (typeof x === "string" && x.trim()) || null;
-const aboutOf = (evaluator, questionId) => named(questionOf(evaluator, questionId)?.name) ?? named(evaluator?.name) ?? "Jev";
+const aboutOf = (evaluator, questionId) => named(questionOf(evaluator, questionId)?.name) ?? named(evaluator?.name) ?? "Evaluator";
 
 // How sure Jev is, as the mark's opacity: solid from 90% up, fading to a third at an even
 // chance, so an unsure answer is seen as one without a number to read.
