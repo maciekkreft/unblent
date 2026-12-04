@@ -4,6 +4,35 @@ All notable changes to Unblent for Mac are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.11.0] — 2026-12-04
+
+### Added
+
+- A Thought record sheet in the journal, based on Feeling Good by David Burns. Pick
+  Thought record from + Add sheet and write the situation and the automatic thought, pick
+  the feeling it brought and how strong it was, choose the thinking trap the thought falls
+  into, then write a balanced thought and rate the same feeling again. Done folds it into
+  a short card, such as "Anxious 80% → 35% · Should statements". A day can hold
+  several, and every change can be undone.
+- A feeling picker for the thought record: type a feeling or choose one from a grid, and
+  set how strong it is with a slider.
+- A suggested thinking trap. Once you have written a thought, the Thinking traps
+  evaluator suggests which trap it falls into, marked Suggested, or Not sure when it is
+  not sure; you choose the trap yourself. On a Mac that is not connected it runs with Kev
+  in Ollama by default, offline and free.
+
+### Changed
+
+- When you ask the chat about "the open book" while the Journal is in front, it now also
+  knows which other books are open in your tabs.
+- Thinking traps now has the ten thinking traps from Feeling Good. A Mac that got the
+  earlier list of six with the app, and never changed it, shows the ten too; a list you
+  changed stays yours. The marks it gave before the update no longer show: on past days
+  they stay hidden, and in a note a line gets a new mark when you finish it again.
+  Nothing is deleted.
+- The Usage tab starts the week on the day your language uses and counts time spent
+  reading a long page.
+
 ## [0.10.0] — 2026-11-20
 
 ### Added
